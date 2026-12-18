@@ -5,11 +5,14 @@
 <title>Mobile 390px check</title>
 <style>
   html, body { margin: 0; padding: 0; background: #cfd8d6; }
-  body { display: flex; justify-content: center; }
-  iframe { width: 390px; height: 3200px; border: 0; background: #fff; box-shadow: 0 0 24px rgba(0,0,0,.18); }
+  body { display: flex; justify-content: center; gap: 24px; padding: 16px 0; }
+  .frame { width: 390px; height: 945px; overflow: hidden; position: relative; background: #fff; box-shadow: 0 0 24px rgba(0,0,0,.18); }
+  .frame iframe { width: 390px; height: 3200px; border: 0; background: #fff; display: block; }
+  .crop iframe { position: absolute; top: -1000px; left: 0; }
 </style>
 </head>
 <body>
-<iframe src="https://come0100-jpg.github.io/qr-share-kit/?view=mobile-check" title="QR & Share Kit at 390px"></iframe>
+<div class="frame"><iframe src="https://come0100-jpg.github.io/qr-share-kit/?view=mobile-check" title="QR & Share Kit at 390px (top)"></iframe></div>
+<div class="frame crop"><iframe src="https://come0100-jpg.github.io/qr-share-kit/?view=mobile-check" title="QR & Share Kit at 390px (scrolled)"></iframe></div>
 </body>
 </html>
