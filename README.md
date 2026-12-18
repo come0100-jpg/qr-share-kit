@@ -13,14 +13,14 @@ Free, static QR code tools that never expire — everything runs in your browser
 
 ## Why these codes never expire
 
-The QR pattern is a **static QR code**: all data lives inside the code itself. There is no shortener, no redirect service, no scan limit, no trial timer and no account. The page makes zero network requests at runtime — the QR library (`vendor/qrcode-generator.js`, MIT, v1.4.4) is bundled in this repository, so the tools keep working offline.
+The QR pattern is a **static QR code**: all data lives inside the code itself. There is no shortener, no redirect service, no scan limit, no trial timer and no account. Generating a QR code makes zero network requests at runtime — the QR library (`vendor/qrcode-generator.js`, MIT, v1.4.4) is bundled in this repository, so the tools keep working offline. The only external request is the Google Analytics 4 tag (`G-DNGVSZ3SN9`) that counts page views.
 
 ## Features
 
 - English / Korean toggle (default English, saved in `localStorage`)
 - Light / dark theme toggle (follows system preference by default)
 - 390 px mobile responsive layout
-- No cookies, no analytics, no uploads — nothing you type leaves the page
+- Nothing you type is uploaded or sent — page views are counted with Google Analytics 4 (`G-DNGVSZ3SN9`); no other analytics or cookies
 - `sitemap.xml` + `robots.txt` + Google Search Console verification meta tag
 
 ## Files

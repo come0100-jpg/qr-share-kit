@@ -1,7 +1,8 @@
 /* ==========================================================================
    QR & Share Kit — app.js
    Everything runs in the browser with the bundled qrcode-generator library
-   (vendor/qrcode-generator.js, MIT). No network requests, no tracking.
+   (vendor/qrcode-generator.js, MIT). QR generation makes no network requests;
+   page views are counted with Google Analytics (gtag.js in index.html).
 
    Tools:
    - URL / Text QR → static QR of any text
@@ -20,9 +21,9 @@
     en: {
       brand: 'QR & Share Kit',
       brandTag: 'by Everyday Smart Living',
-      heroEyebrow: 'Free · No sign-up · No tracking · Never expires',
+      heroEyebrow: 'Free · No sign-up · Nothing uploaded · Never expires',
       heroTitle: 'QR codes that <em>never expire.</em>',
-      heroLede: 'Make QR codes for links, Wi-Fi, contact cards and UTM campaign links — 100% in your browser. Nothing is uploaded, nothing is tracked, and every code keeps working offline, forever.',
+      heroLede: 'Make QR codes for links, Wi-Fi, contact cards and UTM campaign links — 100% in your browser. What you type is never uploaded, and every code keeps working offline, forever.',
       chip1: '100% in your browser',
       chip2: 'No expiration · no redirect',
       chip3: 'Works offline',
@@ -81,7 +82,7 @@
       ecM: 'M — 15%',
       ecQ: 'Q — 25%',
       ecH: 'H — 30%',
-      expireNote: 'Static QR — never expires · no redirect · no tracking · works offline.',
+      expireNote: 'Static QR — never expires · no redirect · no account · works offline.',
       msgPng: 'PNG saved — high resolution',
       msgSvg: 'SVG saved — scalable vector',
       msgCardPng: 'Printable card PNG saved',
@@ -99,14 +100,14 @@
       feat1Title: 'Never expires',
       feat1Text: 'Each code is a static QR: the data is printed directly into the pattern. There is no redirect service to shut down, no scan cap, no trial timer and no account attached.',
       feat2Title: 'Private & offline',
-      feat2Text: 'Everything is generated in your browser by a bundled library — no external CDN, no server call. Your Wi-Fi password and contact details never leave the page.',
+      feat2Text: 'The QR library is bundled in this page and codes are generated on your device — your Wi-Fi password and contact details never leave the page. Page visits are counted with Google Analytics; what you type is not sent.',
       feat3Title: 'Print-ready files',
       feat3Text: 'Download a crisp PNG at up to 1024 px or an infinitely scalable SVG. Wi-Fi codes also come as a printable mini card for the guest room, café table or office wall.',
       faqTitle: 'Quick answers',
       faq1Q: 'Do these QR codes expire or stop working?',
       faq1A: 'No. Every code here is a static QR: all data is stored inside the code itself. There is no redirect link, no account and no time limit, so a printed code works for as long as the paper lasts.',
       faq2Q: 'Is my Wi-Fi password or contact info sent anywhere?',
-      faq2A: 'No. The QR code is drawn on your device with the library bundled in this page. Nothing is uploaded, logged or shared — you can even disconnect from the internet and keep generating codes.',
+      faq2A: 'No. The QR code is drawn on your device with the library bundled in this page. Nothing you type is uploaded, logged or shared — you can even disconnect from the internet and keep generating codes. Only standard page-view counts are collected with Google Analytics.',
       faq3Q: 'Which error correction level should I choose?',
       faq3A: 'M (15%) is the default balance. Choose H (30%) for stickers, menus or labels that may get scuffed or sit under glare — it keeps the code readable with up to 30% of the pattern damaged, at the cost of a slightly denser code.',
       gearTitle: 'Recommended QR & Label Gear',
@@ -136,9 +137,9 @@
     ko: {
       brand: 'QR & Share Kit',
       brandTag: 'Everyday Smart Living 제공',
-      heroEyebrow: '무료 · 가입 없음 · 추적 없음 · 만료 없음',
+      heroEyebrow: '무료 · 가입 없음 · 업로드 없음 · 만료 없음',
       heroTitle: '<em>만료되지 않는</em> QR 코드',
-      heroLede: '링크, 와이파이, 연락처 카드, UTM 캠페인 링크를 위한 QR 코드를 브라우저에서 100% 만들 수 있습니다. 업로드도, 추적도 없으며, 어떤 코드든 오프라인에서도 영원히 작동합니다.',
+      heroLede: '링크, 와이파이, 연락처 카드, UTM 캠페인 링크를 위한 QR 코드를 브라우저에서 100% 만들 수 있습니다. 입력한 내용은 업로드되지 않으며, 어떤 코드든 오프라인에서도 영원히 작동합니다.',
       chip1: '브라우저에서 100% 처리',
       chip2: '만료 없음 · 리다이렉트 없음',
       chip3: '오프라인에서도 작동',
@@ -197,7 +198,7 @@
       ecM: 'M — 15%',
       ecQ: 'Q — 25%',
       ecH: 'H — 30%',
-      expireNote: '정적 QR — 만료 없음 · 리다이렉트 없음 · 추적 없음 · 오프라인 작동',
+      expireNote: '정적 QR — 만료 없음 · 리다이렉트 없음 · 계정 없음 · 오프라인 작동',
       msgPng: 'PNG 저장 완료 — 고해상도',
       msgSvg: 'SVG 저장 완료 — 확장 가능한 벡터',
       msgCardPng: '인쇄용 카드 PNG 저장 완료',
@@ -215,14 +216,14 @@
       feat1Title: '만료되지 않음',
       feat1Text: '모든 코드는 정적 QR입니다. 데이터가 패턴 안에 직접 들어가므로 종료될 리다이렉트 서버도, 스캔 한도도, 체험 타이머도, 연결된 계정도 없습니다.',
       feat2Title: '개인정보 보호 & 오프라인',
-      feat2Text: '저장소에 내장된 라이브러리로 브라우저 안에서 전부 만듭니다. 외부 CDN도 서버 호출도 없습니다. 와이파이 비밀번호와 연락처는 페이지를 떠나지 않습니다.',
+      feat2Text: 'QR 라이브러리가 페이지에 내장되어 기기에서 코드를 만듭니다. 와이파이 비밀번호와 연락처는 페이지를 떠나지 않습니다. 페이지 방문 수만 Google Analytics로 집계하며, 입력한 내용은 전송되지 않습니다.',
       feat3Title: '인쇄용 파일',
       feat3Text: '최대 1024px의 선명한 PNG나 무한히 확대해도 깨지지 않는 SVG를 받으세요. 와이파이 코드는 손님방, 카페 테이블, 사무실 벽에 붙일 인쇄용 미니 카드로도 제공됩니다.',
       faqTitle: '빠른 답변',
       faq1Q: '이 QR 코드는 만료되거나 작동을 멈추나요?',
       faq1A: '아니요. 여기서 만드는 모든 코드는 데이터가 코드 자체에 담기는 정적 QR입니다. 리다이렉트 링크도, 계정도, 기한도 없으므로 인쇄한 종이가 멀쩡한 한 계속 작동합니다.',
       faq2Q: '와이파이 비밀번호나 연락처가 어디로 전송되나요?',
-      faq2A: '아니요. 이 페이지에 내장된 라이브러리로 기기에서 QR을 그립니다. 업로드·기록·공유되는 것이 없으며, 인터넷을 끊어도 코드를 계속 만들 수 있습니다.',
+      faq2A: '아니요. 이 페이지에 내장된 라이브러리로 기기에서 QR을 그립니다. 입력한 내용이 업로드·기록·공유되는 일은 없으며, 인터넷을 끊어도 코드를 계속 만들 수 있습니다. 표준 페이지 방문 통계만 Google Analytics로 집계합니다.',
       faq3Q: '오류 복원 수준은 무엇을 골라야 하나요?',
       faq3A: '기본값 M(15%)이 균형이 좋습니다. 스티커, 메뉴, 라벨처럼 긁히거나 빛이 반사되는 곳에는 H(30%)를 고르세요. 패턴의 최대 30%가 손상돼도 읽히며, 대신 코드가 조금 더 촘촘해집니다.',
       gearTitle: '추천 QR·라벨 장비',
