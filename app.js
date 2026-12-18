@@ -114,13 +114,13 @@
       gear1Cat: 'Label printer',
       gear1Desc: 'A pocket Bluetooth label maker for printing Wi-Fi cards, QR stickers and shelf labels straight from your phone.',
       gear2Cat: 'Display stand',
-      gear2Desc: 'Slotted table stand to display a printed QR card at the counter, café table or reception desk.',
+      gear2Desc: 'A tabletop acrylic QR display on its own base — a scan-to-pay, menu or review sign for counters, cafés and reception desks.',
       gear3Cat: 'Smart card',
       gear3Desc: 'A tap-and-scan card that shares your contact details — pair it with the vCard QR above for people without NFC.',
       gear4Cat: 'Desk holder',
-      gear4Desc: 'An angled aluminium stand to keep your phone visible while you test scans and demo your QR codes at the desk.',
-      gear5Cat: 'Sticker paper',
-      gear5Desc: 'Blank adhesive labels sized for the mini printers and home printers — turn a downloaded QR PNG into stickers for boxes, tables and doors.',
+      gear4Desc: 'A foldable aluminium stand that holds a phone or tablet at a comfortable angle while you test scans or demo QR codes at the desk.',
+      gear5Cat: 'Label paper',
+      gear5Desc: 'Waterproof self-adhesive label rolls for pocket thermal printers — print Wi-Fi cards and QR stickers straight from your phone.',
       gearCta: 'View on AliExpress ↗',
       disclosure: 'Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.',
       footerText1: 'QR tools from the',
@@ -230,13 +230,13 @@
       gear1Cat: '라벨 프린터',
       gear1Desc: '주머니에 들어가는 블루투스 라벨 프린터로 와이파이 카드, QR 스티커, 진열 라벨을 휴대폰에서 바로 인쇄하세요.',
       gear2Cat: '전시 스탠드',
-      gear2Desc: '카운터, 카페 테이블, 안내 데스크에 인쇄한 QR 카드를 세워 두는 아크릴 슬롯 스탠드.',
+      gear2Desc: '카운터, 카페, 안내 데스크에 세워 두는 맞춤형 아크릴 QR 사인 — 결제, 메뉴, 리뷰용으로 로고와 문구를 넣을 수 있습니다.',
       gear3Cat: '스마트 카드',
       gear3Desc: '탭과 스캔으로 연락처를 건네는 카드 — NFC가 없는 분에게는 위의 vCard QR을 함께 쓰세요.',
       gear4Cat: '데스크 거치대',
-      gear4Desc: '스캔 테스트나 QR 시연을 할 때 휴대폰을 눈에 잘 보이는 각도로 세워 두는 알루미늄 거치대.',
-      gear5Cat: '스티커 용지',
-      gear5Desc: '미니 프린터·가정용 프린터에 맞는 빈 접착 라벨 — 내려받은 QR PNG를 상자, 테이블, 문에 붙이는 스티커로 만드세요.',
+      gear4Desc: '스캔 테스트나 QR 시연을 할 때 휴대폰·태블릿을 편한 각도로 세워 두는 접이식 알루미늄 거치대.',
+      gear5Cat: '라벨 용지',
+      gear5Desc: '포켓 감열 프린터에 맞는 방수 접착 라벨 롤 — 휴대폰에서 바로 와이파이 카드와 QR 스티커를 인쇄하세요.',
       gearCta: '알리익스프레스에서 보기 ↗',
       disclosure: '제휴 고지: 이 사이트는 알리익스프레스 어필리에이트로서 링크를 통한 구매 시 추가 비용 없이 수수료를 받습니다.',
       footerText1: '만든 곳:',
@@ -411,7 +411,10 @@
       err.hidden = false;
       return '';
     }
-    if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+    var hostOk = u.hostname === 'localhost' ||
+      /^[0-9.]+$/.test(u.hostname) ||
+      /^[a-z0-9\u00a1-\uffff-]+(\.[a-z0-9\u00a1-\uffff-]+)+$/i.test(u.hostname);
+    if ((u.protocol !== 'http:' && u.protocol !== 'https:') || !hostOk) {
       out.value = '';
       err.hidden = false;
       return '';
